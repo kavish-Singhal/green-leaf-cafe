@@ -2,18 +2,26 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/useAuth'
 import { useCart } from '../lib/cart'
-import { createOrder, loginCustomer, registerCustomer } from '../lib/api'
+import { createOrder, customerAuth, lookupCustomer } from '../lib/api'
 import { formatINR } from '../lib/money'
+import { normalizeMobile } from '../lib/validation'
 
-/** Login happens HERE only. The menu is public and the cart is already saved. */
+/**
+ * Login happens HERE only. The menu is public and the cart is already saved.
+ * Passwordless, phone-first flow:
+ * - New number: name + mobile (+ optional email), no password.
+ * - Known number: only the phone number is asked, the profile is fetched.
+ */
 export function CheckoutPage() {
   const { session } = useAuth()
   const cart = useCart()
   const navigate = useNavigate()
-  const [mode, setMode] = useState<'login' | 'register'>('login')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [form, setForm] = useState({ name: '', mobile: '', password: '', email: '', consent: false })
+  const [mobile, setMobile] = useState('')
+  const [step, setStep] = useState<'phone' | 'known' | 'new'>('phone')
+  const [knownName, setKnownName] = useState('')
+  const [form, setForm] = useState({ name: '', email: '', consent: false })
   const total = cart.lines.reduce((n, l) => n + l.price * l.quantity, 0)
 
   async function placeOrder() {
@@ -29,39 +37,74 @@ export function CheckoutPage() {
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
 
-  async function submitAuth(e: React.FormEvent) {
+  async function checkMobile(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError('')
     try {
-      if (mode === 'register') await registerCustomer(form)
-      else await loginCustomer(form.mobile, form.password)
-      // Session set; the same cart remains in localStorage. User confirms next.
+      if (!normalizeMobile(mobile)) throw new Error('Enter a valid 10-digit mobile number')
+      const res = await lookupCustomer(mobile)
+      if (res.exists) { setKnownName(res.name ?? ''); setStep('known') } else { setStep('new') }
+    } catch (err) { setError((err as Error).message) } finally { setBusy(false) }
+  }
+
+  async function continueKnown() {
+    setBusy(true); setError('')
+    try { await customerAuth({ mobile }) } catch (err) { setError((err as Error).message) } finally { setBusy(false) }
+  }
+
+  async function createAccount(e: React.FormEvent) {
+    e.preventDefault(); setBusy(true); setError('')
+    try {
+      await customerAuth({ mobile, name: form.name, email: form.email || undefined, consent: form.consent })
     } catch (err) { setError((err as Error).message) } finally { setBusy(false) }
   }
 
   if (!session) return (
     <div className="max-w-md mx-auto pt-6">
       <h1 className="text-2xl font-bold mb-1">Confirm your order</h1>
-      <p className="text-sm text-neutral-600 mb-4">Your cart is saved. Log in or create an account to place it.</p>
+      <p className="text-sm text-neutral-600 mb-4">Your cart is saved. Enter your mobile number to continue.</p>
       <div className="bg-white border rounded-xl p-5">
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => setMode('login')} className={`flex-1 py-2 rounded-lg text-sm ${mode === 'login' ? 'bg-[#1f4429] text-white' : 'bg-neutral-100'}`}>Log in</button>
-          <button onClick={() => setMode('register')} className={`flex-1 py-2 rounded-lg text-sm ${mode === 'register' ? 'bg-[#1f4429] text-white' : 'bg-neutral-100'}`}>Register</button>
-        </div>
-        <form onSubmit={submitAuth} className="space-y-3">
-          {mode === 'register' && <input required minLength={2} placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full border rounded-lg p-3" />}
-          <input required inputMode="numeric" placeholder="Mobile number" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} className="w-full border rounded-lg p-3" />
-          <input required type="password" minLength={6} placeholder="Password (min 6 characters)" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full border rounded-lg p-3" />
-          {mode === 'register' && <>
-            <input type="email" placeholder="Email (optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full border rounded-lg p-3" />
+        {step === 'phone' && (
+          <form onSubmit={checkMobile} className="space-y-3">
+            <input required inputMode="numeric" autoComplete="tel" placeholder="Mobile number" value={mobile}
+              onChange={(e) => setMobile(e.target.value)} className="w-full border rounded-lg p-3" />
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <button disabled={busy} className="w-full bg-[#1f4429] text-white rounded-lg py-3 font-semibold disabled:opacity-50">
+              {busy ? 'Checking...' : 'Continue'}
+            </button>
+          </form>
+        )}
+
+        {step === 'known' && (
+          <div className="space-y-3">
+            <p className="text-sm">Welcome back{knownName ? `, ${knownName}` : ''}!</p>
+            <p className="text-xs text-neutral-500">Mobile: {mobile}</p>
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <button onClick={continueKnown} disabled={busy} className="w-full bg-[#1f4429] text-white rounded-lg py-3 font-semibold disabled:opacity-50">
+              {busy ? 'Please wait...' : 'Continue'}
+            </button>
+            <button onClick={() => { setStep('phone'); setError('') }} className="w-full text-sm underline">Use a different number</button>
+          </div>
+        )}
+
+        {step === 'new' && (
+          <form onSubmit={createAccount} className="space-y-3">
+            <p className="text-sm font-medium">New here? Just your name and number.</p>
+            <p className="text-xs text-neutral-500">Mobile: {mobile}</p>
+            <input required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full border rounded-lg p-3" />
+            <input type="email" autoComplete="email" placeholder="Email (optional)" value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full border rounded-lg p-3" />
             <label className="flex items-start gap-2 text-xs">
               <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5" />
-              <span>I agree to the <Link to="/privacy" className="underline" target="_blank">Privacy Notice</Link>. I understand my phone number is not verified and my password can be reset by the café owner on request.</span>
+              <span>I agree to the <Link to="/privacy" className="underline" target="_blank">Privacy Notice</Link>. I understand my phone number is not verified and identifies my account.</span>
             </label>
-          </>}
-          {mode === 'login' && <p className="text-xs text-neutral-500">Forgot your password? Ask the owner to reset it.</p>}
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <button disabled={busy} className="w-full bg-[#1f4429] text-white rounded-lg py-3 font-semibold disabled:opacity-50">{busy ? 'Please wait...' : mode === 'login' ? 'Log in & continue' : 'Create account & continue'}</button>
-        </form>
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <button disabled={busy} className="w-full bg-[#1f4429] text-white rounded-lg py-3 font-semibold disabled:opacity-50">
+              {busy ? 'Please wait...' : 'Create account & continue'}
+            </button>
+            <button type="button" onClick={() => { setStep('phone'); setError('') }} className="w-full text-sm underline">Back</button>
+          </form>
+        )}
       </div>
     </div>
   )

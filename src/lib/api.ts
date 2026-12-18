@@ -96,16 +96,14 @@ async function callFunction(name: string, body: Record<string, unknown>): Promis
   return data
 }
 
-export async function registerCustomer(input: { name: string; mobile: string; password: string; email?: string; consent: boolean }) {
-  const data = await callFunction('register-customer', input)
-  if (data.session) await supabase.auth.setSession(data.session)
-  return data
+export async function lookupCustomer(mobile: string): Promise<{ exists: boolean; name: string | null }> {
+  return callFunction('customer-auth', { mobile, action: 'lookup' })
 }
 
-export async function loginCustomer(mobile: string, password: string) {
-  const data = await callFunction('login-customer', { mobile, password })
+export async function customerAuth(input: { mobile: string; name?: string; email?: string; consent?: boolean }) {
+  const data = await callFunction('customer-auth', input)
   if (data.session) await supabase.auth.setSession(data.session)
-  return data
+  return data as { isNew: boolean; user: { id: string; name: string; mobile: string; email: string | null } }
 }
 
 export async function createOrder(input: { items: { itemId: string; quantity: number }[]; note: string | null; tableNumber: number | null }): Promise<{ orderId: string; orderNumber: number }> {
