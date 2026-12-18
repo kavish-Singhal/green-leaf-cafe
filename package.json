@@ -22,7 +22,6 @@
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
