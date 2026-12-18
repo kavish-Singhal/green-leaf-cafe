@@ -13,13 +13,21 @@ export function AdminOrders() {
   const audio = useRef<HTMLAudioElement | null>(null)
 
   async function load() {
-    let q = supabase.from('orders').select('*, order_items(*), customer_profiles(full_name,mobile)').order('created_at', { ascending: false }).limit(200)
+    let q = supabase.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }).limit(200)
     if (filter === 'today') {
       const start = new Date(); start.setHours(0, 0, 0, 0)
       q = q.gte('created_at', start.toISOString())
     }
     const { data } = await q
-    setOrders((data ?? []) as OrderWithItems[])
+    const rows = (data ?? []) as OrderWithItems[]
+    // Orders link to Auth users, not customer_profiles, so join in the browser.
+    const ids = [...new Set(rows.map((o) => o.customer_user_id))]
+    const profiles: Record<string, { full_name: string; mobile: string }> = {}
+    if (ids.length > 0) {
+      const { data: p } = await supabase.from('customer_profiles').select('user_id, full_name, mobile').in('user_id', ids)
+      for (const row of p ?? []) profiles[row.user_id] = { full_name: row.full_name, mobile: row.mobile }
+    }
+    setOrders(rows.map((o) => ({ ...o, customer_profiles: profiles[o.customer_user_id] ?? null })))
   }
   useEffect(() => { load() }, [filter])
   useEffect(() => {
