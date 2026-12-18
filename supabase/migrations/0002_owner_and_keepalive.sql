@@ -1,0 +1,14 @@
+-- Owner setup + optional Supabase cron keep-alive.
+-- 1) Create the owner in Supabase Dashboard > Authentication > Users (email/password).
+-- 2) Run the statement below with that user's id (from auth.users).
+--    The owner is identified by this table, never by "any authenticated user".
+--
+-- insert into public.owners (user_id) values ('<OWNER_AUTH_USER_UUID>') on conflict do nothing;
+
+-- Keep-alive: free Supabase projects pause after ~1 week of inactivity.
+-- If you enable Supabase Cron (pg_cron) on the free plan, uncomment and run:
+--
+-- select cron.schedule('glc-keepalive', '*/5 * * * *', $$select 1$$);
+--
+-- Alternative free options documented in README: GitHub Actions cron or
+-- cron-job.org pinging /keepalive.html.
