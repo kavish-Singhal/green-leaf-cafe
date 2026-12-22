@@ -3,34 +3,22 @@ Sandwiches,Veg Sandwich,70,Classic toasted sandwich with fresh vegetables and gr
 Sandwiches,Tandoori Sandwich,90,Toasted sandwich packed with smoky tandoori-spiced paneer and veggies.,,,no,yes,20
 Sandwiches,Club Sandwich,100,"Triple-decker toasted sandwich layered with paneer, vegetables and cheese.",,,no,yes,30
 Sandwiches,Bombay Sandwich,80,"Mumbai-style sandwich with spiced potato, onion, cucumber and chutney.",,,no,yes,40
-Sandwiches,Makhani Masala Sandwich,110,Toasted sandwich loaded with rich makhani gravy and melted cheese.,,,no,yes,50
-Sandwiches,Paneer Tikka Sandwich,120,Tandoori paneer tikka with onion and mint chutney in toasted bread.,,,no,yes,60
-Sandwiches,Garlic Bread,70,Toasted garlic butter bread with a hint of herbs and chilli flakes.,,,no,yes,70
-Sandwiches,Veg Cheese Grilled Sandwich,90,Grilled sandwich packed with vegetables and gooey melted cheese.,,,no,yes,80
-Pizzas,Veg Pizza,160,"Hand-tossed base topped with tomato sauce, cheese and garden vegetables.",,,no,yes,10
-Pizzas,Onion Capsicum Pizza,160,Cheesy pizza topped with crunchy onion and capsicum rings.,,,no,yes,20
-Pizzas,Mushroom Onion Tomato,180,"Pizza with sauteed mushrooms, onion and fresh tomato on a cheesy base.",,,no,yes,30
-Pizzas,Italian Pizza,220,"Thin-crust pizza with olives, herbs, capsicum and mozzarella.",,,no,yes,40
-Pizzas,Paneer Tikka Pizza,220,Fusion pizza topped with tandoori paneer tikka and onions.,,,no,yes,50
-Pizzas,Olive Tomato Basil Buscheto,150,"Crisp bruschetta topped with olives, tomato, basil and cheese.",,,no,yes,60
-Pizzas,Cheese Burst Pizza,130,Cheesy pizza with an extra molten cheese burst crust.,,,no,yes,70
-Starters & Snacks,Chilli Paneer Dry/Gravy,150,"Crispy paneer tossed in a spicy chilli garlic sauce, dry or with gravy.",,,no,yes,10
-Starters & Snacks,Crispy Chilli Potato,100,Golden fried potato fingers tossed in a sweet and spicy chilli sauce.,,,no,yes,20
-Starters & Snacks,Honey Chilli Potato,120,"Crispy potato strips glazed with honey, chilli and sesame.",,,no,yes,30
-Starters & Snacks,Paneer 65,150,South Indian style fried paneer cubes with curry leaves and spices.,,,no,yes,40
-Starters & Snacks,Dragon Paneer,160,Spicy Indo-Chinese paneer stir fry with capsicum and spring onion.,,,no,yes,50
-Starters & Snacks,Crispy Chilli Mushroom,150,Batter-fried mushrooms tossed in a hot garlic chilli sauce.,,,no,yes,60
-Starters & Snacks,Gobi Manchurian,100,"Crispy cauliflower florets in a tangy, spicy Manchurian sauce.",,,no,yes,70
-Starters & Snacks,Brunt Garlic Chilli Paneer,150,Charred garlic paneer with green chilli and a smoky finish.,,,no,yes,80
-Starters & Snacks,Crispy Cheese Corn Ball,180,Crunchy golden balls with sweet corn and melted cheese centres.,,,no,yes,90
-Starters & Snacks,Paneer Pakoda,120,Spiced paneer fritters with a crisp gram flour coating.,,,no,yes,100
-Starters & Snacks,Veg Pakoda,80,Assorted vegetable fritters served hot with green chutney.,,,no,yes,110
-Starters & Snacks,Hara Bhara Kabab,80,"Spinach and green pea patties with potato, pan-fried until crisp.",,,no,yes,120
-Starters & Snacks,Vist Roll,100,Crisp spring rolls stuffed with seasoned vegetables and noodles.,,,no,yes,130
-Starters & Snacks,Crispy Chilli Baby Corn,150,Fried baby corn tossed in a sweet and spicy chilli glaze.,,,no,yes,140
-Starters & Snacks,French Fries,80,"Classic salted potato fries, crisp outside and fluffy inside.",,,no,yes,150
-Starters & Snacks,Peri Peri French Fries,100,Crispy fries dusted with fiery peri peri seasoning.,,,no,yes,160
-Starters & Snacks,Amritsari French Fries,120,Fries tossed in Amritsari masala with onion and herbs.,,,no,yes,170
+Sandwiches,Paneer Tikka Sandwich,120,Tandoori paneer tikka with onion and mint chutney in toasted bread.,,,no,yes,50
+Sandwiches,Garlic Bread,70,Toasted garlic butter bread with a hint of herbs and chilli flakes.,,,no,yes,60
+Pizzas,Mushroom Onion Tomato,180,"Pizza with sauteed mushrooms, onion and fresh tomato on a cheesy base.",,,no,yes,10
+Pizzas,Italian Pizza,220,"Thin-crust pizza with olives, herbs, capsicum and mozzarella.",,,no,yes,20
+Pizzas,Paneer Tikka Pizza,220,Fusion pizza topped with tandoori paneer tikka and onions.,,,no,yes,30
+Pizzas,Olive Tomato Basil Buscheto,150,"Crisp bruschetta topped with olives, tomato, basil and cheese.",,,no,yes,40
+Starters & Snacks,Crispy Chilli Potato,100,Golden fried potato fingers tossed in a sweet and spicy chilli sauce.,,,no,yes,10
+Starters & Snacks,Honey Chilli Potato,120,"Crispy potato strips glazed with honey, chilli and sesame.",,,no,yes,20
+Starters & Snacks,Paneer 65,150,South Indian style fried paneer cubes with curry leaves and spices.,,,no,yes,30
+Starters & Snacks,Gobi Manchurian,100,"Crispy cauliflower florets in a tangy, spicy Manchurian sauce.",,,no,yes,40
+Starters & Snacks,Brunt Garlic Chilli Paneer,150,Charred garlic paneer with green chilli and a smoky finish.,,,no,yes,50
+Starters & Snacks,Crispy Cheese Corn Ball,180,Crunchy golden balls with sweet corn and melted cheese centres.,,,no,yes,60
+Starters & Snacks,Hara Bhara Kabab,80,"Spinach and green pea patties with potato, pan-fried until crisp.",,,no,yes,70
+Starters & Snacks,French Fries,80,"Classic salted potato fries, crisp outside and fluffy inside.",,,no,yes,80
+Starters & Snacks,Peri Peri French Fries,100,Crispy fries dusted with fiery peri peri seasoning.,,,no,yes,90
+Starters & Snacks,Amritsari French Fries,120,Fries tossed in Amritsari masala with onion and herbs.,,,no,yes,100
 North Indian,Paneer Lababdar,220,Paneer cubes in a creamy tomato onion gravy with mild spices.,,,no,yes,10
 North Indian,Paneer Butter Masala,230,"Soft paneer in a silky butter tomato gravy, lightly sweet.",,,no,yes,20
 North Indian,Kadai Paneer,240,"Paneer cooked with capsicum, onion and freshly ground kadai masala.",,,no,yes,30
@@ -45,11 +33,7 @@ North Indian,Sev Tamatar,80,"Tangy tomato gravy topped with crunchy sev, a Rajas
 North Indian,Sev Bhaji,150,Spiced bhaji curry finished with a generous topping of sev.,,,no,yes,120
 Pasta,Penne Arabiata Red Sauce Pasta,170,Penne in a tangy tomato sauce with garlic and chilli flakes.,,,no,yes,10
 Pasta,Penne Alfredo White Sauce Pasta,200,Penne tossed in a creamy white sauce with herbs and cheese.,,,no,yes,20
-Pasta,Penne Orange Red Pasta,200,Penne in a creamy tomato pink sauce with a hint of spice.,,,no,yes,30
-Pasta,Sphegetti Olive Tomato Cheese Pasta,180,"Spaghetti with olives, tomato and cheese in a light herb sauce.",,,no,yes,40
-Pasta,Pasta In Cream Macroni With Mushroom,200,"Macaroni and mushrooms in a rich, creamy white sauce.",,,no,yes,50
-Pasta,Dual Cheese Baked Pasta,280,"Pasta baked with two cheeses for a golden, gooey top.",,,no,yes,60
-Pasta,Baked Veg Garlic Toast,220,Garlic toast baked with vegetables and melted cheese.,,,no,yes,70
+Pasta,Pasta In Cream Macroni With Mushroom,200,"Macaroni and mushrooms in a rich, creamy white sauce.",,,no,yes,30
 Momos,Steam Momos,60,Steamed dumplings with a savoury vegetable filling and spicy chutney.,,,no,yes,10
 Momos,Fried Momos,80,Crispy golden fried veg dumplings served with chutney.,,,no,yes,20
 Momos,Kurkure Momos,100,"Crunchy coated momos with a soft, spiced vegetable filling.",,,no,yes,30
@@ -60,15 +44,12 @@ Breads & Rotis,Tandoori Lachha Paratha,40,"Layered, flaky paratha baked in the t
 Breads & Rotis,Tandoori Aalu Paratha,60,Tandoori paratha stuffed with spiced potato.,,,no,yes,20
 Breads & Rotis,Tandoori Paneer Paratha,80,Layered tandoori paratha filled with seasoned paneer.,,,no,yes,30
 Breads & Rotis,Tava Roti,10,Thin whole wheat roti cooked on the tava.,,,no,yes,40
-Breads & Rotis,Tava Roti Butter,15,Tava roti brushed with melted butter.,,,no,yes,50
-Breads & Rotis,Tandoori Roti,14,Smoky whole wheat roti baked in the tandoor.,,,no,yes,60
-Breads & Rotis,Tandoori Roti Butter,20,Tandoori roti topped with a generous brush of butter.,,,no,yes,70
-Breads & Rotis,Tava Lachha Paratha,40,Crispy layered paratha made on the tava.,,,no,yes,80
-Breads & Rotis,Missi Roti,25,Flavoured gram flour roti with carom seeds and herbs.,,,no,yes,90
-Breads & Rotis,Butter Naan,40,Soft tandoori naan brushed with butter.,,,no,yes,100
-Breads & Rotis,Garlic Naan,60,Tandoori naan topped with garlic and coriander.,,,no,yes,110
-Breads & Rotis,Stuffed Naan,80,Naan stuffed with a spiced veg or paneer filling.,,,no,yes,120
-Breads & Rotis,Khasta,50,"Flaky, crisp fried bread, great for pairing with curries.",,,no,yes,130
+Breads & Rotis,Tandoori Roti,14,Smoky whole wheat roti baked in the tandoor.,,,no,yes,50
+Breads & Rotis,Tava Lachha Paratha,40,Crispy layered paratha made on the tava.,,,no,yes,60
+Breads & Rotis,Butter Naan,40,Soft tandoori naan brushed with butter.,,,no,yes,70
+Breads & Rotis,Garlic Naan,60,Tandoori naan topped with garlic and coriander.,,,no,yes,80
+Breads & Rotis,Stuffed Naan,80,Naan stuffed with a spiced veg or paneer filling.,,,no,yes,90
+Breads & Rotis,Khasta,50,"Flaky, crisp fried bread, great for pairing with curries.",,,no,yes,100
 Sizzlers,China Town Sizzler,250,"Indo-Chinese noodles, vegetables and Manchurian served sizzling.",,,no,yes,10
 Sizzlers,Great Punjabi Paneer Sizzler,300,"Paneer tikka in rich Punjabi gravy with rice, served on a sizzler.",,,no,yes,20
 Sizzlers,Green Leaf Cafe Special Sizzler,350,"Our signature sizzling platter with paneer, vegetables and fries.",,,no,yes,30

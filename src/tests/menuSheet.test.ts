@@ -163,10 +163,10 @@ describe('parseSheetRows', () => {
     const csv = fs.readFileSync('docs/menu-sheet-template.csv', 'utf8')
     const { items, warnings } = parseSheetCsv(csv)
     expect(warnings).toEqual([])
-    expect(items).toHaveLength(164)
+    expect(items).toHaveLength(145)
     expect(new Set(items.map((i) => i.category)).size).toBe(21)
     expect(items.every((i) => i.description.length > 0)).toBe(true)
-    expect(items.filter((i) => i.isVisible)).toHaveLength(163)
+    expect(items.filter((i) => i.isVisible)).toHaveLength(144)
     expect(items.filter((i) => !i.isVisible).map((i) => i.name)).toEqual(['Mineral Water'])
     // Sort order is grouped per category, 10, 20, 30 ...
     for (const cat of new Set(items.map((i) => i.category))) {

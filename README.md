@@ -10,7 +10,7 @@ sending, no paid maps, no other paid service.
 - Supabase project: `fyfyovuwuxufhbpqnhtm` (name: green-leaf-cafe, region eu-west-1).
 - Owner login email: `kavishsinghal321@gmail.com`. The password was given in chat;
   reset it in Supabase Dashboard → Authentication → Users if needed.
-- 21 categories, 164 menu items.
+- 21 categories, 145 menu items.
 - Edge Functions deployed: `customer-auth`, `create-order`, `delete-customer-data`,
   `sync-menu`; storage buckets, RLS, realtime and grants are live.
 - Verified end to end: owner login, customer sign-in, order creation with
@@ -146,7 +146,7 @@ Supabase pauses free projects after roughly 7 days of inactivity. Two free optio
 `npm test` runs the automated checks: server-style total calculation, order status
 flow, mobile/password validation, synthetic-email scheme, the static RLS contract
 and the Google Sheet parser (CSV quoting, prices, aliases, Drive photo links,
-duplicates, blank-price hiding and the 164-dish template). Live RLS checks are in
+duplicates, blank-price hiding and the 145-dish template). Live RLS checks are in
 `supabase/tests/rls.test.sql` (paste into SQL editor with real test user ids).
 
 ## Structure
@@ -164,7 +164,7 @@ supabase/functions/        customer-auth, create-order, delete-customer-data, sy
 supabase/functions/_shared/menuSheet.ts  Google Sheet CSV parser (shared with tests)
 google-apps-script/menu-sync.gs  optional automatic Sheet push (paste into Sheet)
 docs/GOOGLE_SHEET_MENU.md  Google Sheet / local CSV menu setup + column reference
-docs/menu-sheet-template.csv  ready-to-import Sheet template (164 dishes)
+docs/menu-sheet-template.csv  ready-to-import Sheet template (145 dishes)
 menu/menu.csv              local editable menu spreadsheet (push with npm run menu:push)
 scripts/push-menu.mjs      pushes menu/menu.csv to the live site via sync-menu
 push-menu.cmd              Windows double-click wrapper for the push script

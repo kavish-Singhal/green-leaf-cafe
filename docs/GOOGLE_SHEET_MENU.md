@@ -75,7 +75,7 @@ in step 6. Never put the service-role key in the Sheet or in Apps Script.
    |---|---|---|---|---|---|---|---|---|
    | Sandwiches | Veg Sandwich | 70 | Classic toasted sandwich with fresh vegetables and green chutney. | | yes | no | yes | 10 |
 
-The template already has all 21 categories, 164 dishes and starter descriptions.
+The template already has all 21 categories, 145 dishes and starter descriptions.
 `Mineral Water` has a blank/0 price so it stays hidden until priced.
 
 ### 4. Publish the tab as CSV (used by Sync now / cron)
@@ -108,7 +108,7 @@ the function turns it into a CSV export link automatically.
 > this folder's code and appears after the next deploy (`npm run deploy`, or a
 > push to the connected Cloudflare/GitHub build).
 
-Expected message: `Synced 164 rows: 0 new, 164 updated, 0 hidden, 0 new categories.`
+Expected message: `Synced 145 rows: 0 new, 145 updated, 0 hidden, 0 new categories.`
 and **Last sync: … · success**. Open the public menu: descriptions now show,
 and tapping a dish opens the popup.
 
