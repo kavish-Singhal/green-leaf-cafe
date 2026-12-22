@@ -1,0 +1,7 @@
+project_id = "fyfyovuwuxufhbpqnhtm"
+
+# sync-menu is called by Google Apps Script / cron with a shared secret header
+# instead of a Supabase JWT, so the gateway must let those requests reach the
+# function. The function itself checks the secret (or the owner's JWT).
+[functions.sync-menu]
+verify_jwt = false

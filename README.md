@@ -10,9 +10,10 @@ sending, no paid maps, no other paid service.
 - Supabase project: `fyfyovuwuxufhbpqnhtm` (name: green-leaf-cafe, region eu-west-1).
 - Owner login email: `kavishsinghal321@gmail.com`. The password was given in chat;
   reset it in Supabase Dashboard → Authentication → Users if needed.
-- 21 categories, 164 menu items (163 visible; `Mineral Water` is hidden until priced).
-- All 5 Edge Functions deployed; storage buckets, RLS, realtime and grants are live.
-- Verified end to end: owner login, customer registration, order creation with
+- 21 categories, 164 menu items.
+- Edge Functions deployed: `customer-auth`, `create-order`, `delete-customer-data`,
+  `sync-menu`; storage buckets, RLS, realtime and grants are live.
+- Verified end to end: owner login, customer sign-in, order creation with
   server-calculated totals, customer/owner/anonymous RLS isolation, status update,
   and test-data cleanup.
 
@@ -20,6 +21,12 @@ sending, no paid maps, no other paid service.
 
 - **Public menu** at `/` (no login). Table QR links like `/?table=7`; no parameter = Takeaway.
   Categories with sticky nav, search, veg marker (only if set), sold-out state, placeholder photos.
+- **Dish popup**: tapping a dish's photo or name opens a card with the photo, full
+  description, price, veg marker and Add to cart.
+- **Menu descriptions + Google Sheet sync**: edit the menu in a Google Sheet
+  (Category, Item, Price, Description, Photo URL, Veg, Sold out, Visible, Sort order)
+  and press **Sync now** in Admin, or install the free Apps Script for automatic
+  sync. Full guide: `docs/GOOGLE_SHEET_MENU.md`.
 - **Cart** in `localStorage`, so it survives the login step at checkout.
 - **Checkout gate** at `/checkout`: login/register happens here, never before browsing.
 - **Live tracking** at `/track/:id`, plus past orders at `/orders`. Customer sees only their own orders (RLS).
@@ -30,11 +37,13 @@ sending, no paid maps, no other paid service.
 
 ## Important security notes
 
-- Customer login uses a **synthetic email** (`91XXXXXXXXXX@customers.invalid`) and a password.
+- Customer sign-in is **phone-first and passwordless**: entering a registered
+  mobile number signs the customer in; a new number asks for name + consent.
   **The phone number is NOT verified.** No OTP, SMS or email is ever sent.
+  Supabase Auth still stores a synthetic email (`91XXXXXXXXXX@customers.invalid`)
+  and an internally generated password; the customer never sees it.
   Email confirmation must be **disabled** in Supabase Auth settings.
-- Forgot password: customer asks the owner; owner resets from `/admin` with an
-  Edge Function using the service role. No automated recovery.
+- The owner can delete a customer's data from `/admin` (service-role Edge Function).
 - The owner is identified by a row in `public.owners` and `is_owner()`.
   **No authenticated customer is ever treated as admin.**
 - Order creation runs in the `create-order` Edge Function. It recalculates all
@@ -63,11 +72,9 @@ sending, no paid maps, no other paid service.
    created by `0001_initial.sql`, so nothing to do manually. Images are resized to WebP
    (max width 800px, quality 0.7) in the browser before upload, with a 1-year cache header.
 5. Create Edge Functions from the `supabase/functions/` folder:
-   `supabase functions deploy register-customer`, `login-customer`, `create-order`,
-   `owner-reset-customer-password`, `delete-customer-data`.
-   Set secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (Supabase sets these automatically).
-   Optional free captcha: set `TURNSTILE_ENABLED=true` and `TURNSTILE_SECRET`, then add your
-   Turnstile widget in the registration form (not required by default).
+   `supabase functions deploy customer-auth`, `create-order`, `delete-customer-data`,
+   `sync-menu`. Set secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` (Supabase sets these automatically).
 6. Create the owner manually: Dashboard → Authentication → Users → Add user (email + password).
    Then run, replacing the id: `insert into public.owners (user_id) values ('<UUID>');`
    (For a brand-new project, `supabase db query --file supabase/create_owner.sql --remote=<ref>`
@@ -75,16 +82,38 @@ sending, no paid maps, no other paid service.
 
 ## Deploying the front end (recommended: Cloudflare Pages — free)
 
-Why Cloudflare Pages: generous free bandwidth, fast global CDN, simple static
-deploy, SPA fallback via `public/_redirects`, and no credit card needed.
-
-1. Push this folder to a GitHub repo.
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Build command: `npm run build`. Build output: `dist`.
-4. Add environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. Deploy. The included `_redirects` file makes `/admin`, `/track/...`, etc. work on refresh.
+The site is deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`,
+`npm run deploy`) from the `dist` build output. `deploy/pages/_redirects` is kept for
+Cloudflare Pages if you prefer connecting the repo there: build command
+`npm run build`, output `dist`, environment variables `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY`. The SPA fallback makes `/admin`, `/track/...`, etc. work on refresh.
 
 Netlify and Vercel also work with the same build command/output.
+
+## Google Sheet menu sync + dish descriptions
+
+The live project already has these sync pieces applied. For a fresh Supabase project:
+
+1. Supabase SQL Editor: run `supabase/migrations/0003_menu_sheet_sync.sql`, then
+   `supabase/update_menu_descriptions.sql` (fills blank descriptions only).
+2. `npx supabase functions deploy sync-menu` (uses `supabase/config.toml`:
+   `verify_jwt = false` for this function) and
+   `npx supabase secrets set MENU_SYNC_SECRET=<long random string>`.
+3. Admin → **Menu** → **Menu sync (Google Sheet or local file)**: paste the
+   published CSV link and press **Sync now**. Sheet template:
+   `docs/menu-sheet-template.csv`.
+4. Optional automatic push: paste `google-apps-script/menu-sync.gs` into the
+   Sheet's Apps Script, set script properties `SYNC_URL` + `SYNC_SECRET`, run
+   `setupMenuSync` once.
+
+**Local file instead of Google Sheets:** edit **`menu/menu.csv`** in the project
+folder with Excel (save as CSV UTF-8), then either upload it in Admin → Menu →
+*Or push a CSV file from this device*, or run **`npm run menu:push`** (Windows:
+double-click `push-menu.cmd`; copy `.env.menu.example` → `.env.menu` and add the
+secret once). No Google account or CSV link needed for that path.
+
+Step-by-step with screenshots-level detail, column reference, behavior and
+troubleshooting: `docs/GOOGLE_SHEET_MENU.md`.
 
 ## Printing table QR codes
 
@@ -114,21 +143,33 @@ Supabase pauses free projects after roughly 7 days of inactivity. Two free optio
 
 ## Tests
 
-`npm test` runs 18 automated checks:
-server-style total calculation, order status flow, mobile/password validation and
-synthetic-email scheme, plus a static RLS contract test. Live RLS checks are in
+`npm test` runs the automated checks: server-style total calculation, order status
+flow, mobile/password validation, synthetic-email scheme, the static RLS contract
+and the Google Sheet parser (CSV quoting, prices, aliases, Drive photo links,
+duplicates, blank-price hiding and the 164-dish template). Live RLS checks are in
 `supabase/tests/rls.test.sql` (paste into SQL editor with real test user ids).
 
 ## Structure
 
 ```
+src/components/DishSheet.tsx dish details popup (photo + description + add to cart)
 src/pages/                 customer pages + admin pages
 src/lib/                   supabase client, cart, API wrapper, money math, validation
+src/lib/menuSync.ts        browser-side CSV push into Supabase (Admin upload, owner RLS)
 src/data/seed.ts           menu + business settings (single source of truth)
-supabase/migrations/       schema, RLS, owner setup
-supabase/seed_menu.sql     generated menu seed
-supabase/functions/        register, login, create-order, owner reset/delete
+supabase/migrations/       schema, RLS, owner setup, Google Sheet sync (0003)
+supabase/seed_menu.sql     generated menu seed (includes descriptions)
+supabase/update_menu_descriptions.sql  generated backfill for live databases
+supabase/functions/        customer-auth, create-order, delete-customer-data, sync-menu
+supabase/functions/_shared/menuSheet.ts  Google Sheet CSV parser (shared with tests)
+google-apps-script/menu-sync.gs  optional automatic Sheet push (paste into Sheet)
+docs/GOOGLE_SHEET_MENU.md  Google Sheet / local CSV menu setup + column reference
+docs/menu-sheet-template.csv  ready-to-import Sheet template (164 dishes)
+menu/menu.csv              local editable menu spreadsheet (push with npm run menu:push)
+scripts/push-menu.mjs      pushes menu/menu.csv to the live site via sync-menu
+push-menu.cmd              Windows double-click wrapper for the push script
 docs/PAYMENTS_LATER.md     future UPI/webhook plan (not implemented)
+scripts/                   generators: gen-seed, gen-sheet-csv, gen-paste-sql
 ```
 
 ## Assumptions / unfinished

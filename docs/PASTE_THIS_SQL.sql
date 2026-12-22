@@ -1,6 +1,10 @@
-﻿-- PASTE THIS INTO SUPABASE SQL EDITOR --
+-- PASTE THIS INTO SUPABASE SQL EDITOR --
+-- Full fresh install. Already live? Only run 0003_menu_sheet_sync.sql and update_menu_descriptions.sql.
 
--- GREEN LEAF CAFE â€” initial schema + RLS + seed
+-- ===========================================================================
+-- 1/4  initial schema, RLS, storage and business settings
+-- ===========================================================================
+-- GREEN LEAF CAFE — initial schema + RLS + seed
 -- Run with: supabase db push (or paste in Supabase SQL editor).
 -- Safe to re-run: uses `create table if not exists` and `insert ... on conflict`.
 
@@ -337,170 +341,426 @@ on conflict (id) do nothing;
 -- Apply 0001_initial.sql first, then seed_menu.sql.
 
 
+-- ===========================================================================
+-- 2/4  menu seed (categories are in 0001; items are here)
+-- ===========================================================================
 -- Generated from src/data/seed.ts. Safe to re-run.
 insert into public.menu_items (category_id, name, description, price_inr, is_veg, is_visible, sort_order) values
-  ('11111111-1111-4111-8111-111111111101','Veg Sandwich',null,70,null,true,1),
-  ('11111111-1111-4111-8111-111111111101','Tandoori Sandwich',null,90,null,true,2),
-  ('11111111-1111-4111-8111-111111111101','Club Sandwich',null,100,null,true,3),
-  ('11111111-1111-4111-8111-111111111101','Bombay Sandwich',null,80,null,true,4),
-  ('11111111-1111-4111-8111-111111111101','Makhani Masala Sandwich',null,110,null,true,5),
-  ('11111111-1111-4111-8111-111111111101','Paneer Tikka Sandwich',null,120,null,true,6),
-  ('11111111-1111-4111-8111-111111111101','Garlic Bread',null,70,null,true,7),
-  ('11111111-1111-4111-8111-111111111101','Veg Cheese Grilled Sandwich',null,90,null,true,8),
-  ('11111111-1111-4111-8111-111111111102','Veg Pizza',null,160,null,true,1),
-  ('11111111-1111-4111-8111-111111111102','Onion Capsicum Pizza',null,160,null,true,2),
-  ('11111111-1111-4111-8111-111111111102','Mushroom Onion Tomato',null,180,null,true,3),
-  ('11111111-1111-4111-8111-111111111102','Italian Pizza',null,220,null,true,4),
-  ('11111111-1111-4111-8111-111111111102','Paneer Tikka Pizza',null,220,null,true,5),
-  ('11111111-1111-4111-8111-111111111102','Olive Tomato Basil Buscheto',null,150,null,true,6),
-  ('11111111-1111-4111-8111-111111111102','Cheese Burst Pizza',null,130,null,true,7),
-  ('11111111-1111-4111-8111-111111111103','Chilli Paneer Dry/Gravy',null,150,null,true,1),
-  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Potato',null,100,null,true,2),
-  ('11111111-1111-4111-8111-111111111103','Honey Chilli Potato',null,120,null,true,3),
-  ('11111111-1111-4111-8111-111111111103','Paneer 65',null,150,null,true,4),
-  ('11111111-1111-4111-8111-111111111103','Dragon Paneer',null,160,null,true,5),
-  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Mushroom',null,150,null,true,6),
-  ('11111111-1111-4111-8111-111111111103','Gobi Manchurian',null,100,null,true,7),
-  ('11111111-1111-4111-8111-111111111103','Brunt Garlic Chilli Paneer',null,150,null,true,8),
-  ('11111111-1111-4111-8111-111111111103','Crispy Cheese Corn Ball',null,180,null,true,9),
-  ('11111111-1111-4111-8111-111111111103','Paneer Pakoda',null,120,null,true,10),
-  ('11111111-1111-4111-8111-111111111103','Veg Pakoda',null,80,null,true,11),
-  ('11111111-1111-4111-8111-111111111103','Hara Bhara Kabab',null,80,null,true,12),
-  ('11111111-1111-4111-8111-111111111103','Vist Roll',null,100,null,true,13),
-  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Baby Corn',null,150,null,true,14),
-  ('11111111-1111-4111-8111-111111111103','French Fries',null,80,null,true,15),
-  ('11111111-1111-4111-8111-111111111103','Peri Peri French Fries',null,100,null,true,16),
-  ('11111111-1111-4111-8111-111111111103','Amritsari French Fries',null,120,null,true,17),
-  ('11111111-1111-4111-8111-111111111104','Paneer Lababdar',null,220,null,true,1),
-  ('11111111-1111-4111-8111-111111111104','Paneer Butter Masala',null,230,null,true,2),
-  ('11111111-1111-4111-8111-111111111104','Kadai Paneer',null,240,null,true,3),
-  ('11111111-1111-4111-8111-111111111104','Handi Paneer',null,220,null,true,4),
-  ('11111111-1111-4111-8111-111111111104','Shahi Paneer',null,220,null,true,5),
-  ('11111111-1111-4111-8111-111111111104','Malai Kofta',null,230,null,true,6),
-  ('11111111-1111-4111-8111-111111111104','Kaju Kari',null,320,null,true,7),
-  ('11111111-1111-4111-8111-111111111104','Kaju Masala',null,320,null,true,8),
-  ('11111111-1111-4111-8111-111111111104','Mix Veg',null,160,null,true,9),
-  ('11111111-1111-4111-8111-111111111104','Chana Masala',null,150,null,true,10),
-  ('11111111-1111-4111-8111-111111111104','Sev Tamatar',null,80,null,true,11),
-  ('11111111-1111-4111-8111-111111111104','Sev Bhaji',null,150,null,true,12),
-  ('11111111-1111-4111-8111-111111111105','Penne Arabiata Red Sauce Pasta',null,170,null,true,1),
-  ('11111111-1111-4111-8111-111111111105','Penne Alfredo White Sauce Pasta',null,200,null,true,2),
-  ('11111111-1111-4111-8111-111111111105','Penne Orange Red Pasta',null,200,null,true,3),
-  ('11111111-1111-4111-8111-111111111105','Sphegetti Olive Tomato Cheese Pasta',null,180,null,true,4),
-  ('11111111-1111-4111-8111-111111111105','Pasta In Cream Macroni With Mushroom',null,200,null,true,5),
-  ('11111111-1111-4111-8111-111111111105','Dual Cheese Baked Pasta',null,280,null,true,6),
-  ('11111111-1111-4111-8111-111111111105','Baked Veg Garlic Toast',null,220,null,true,7),
-  ('11111111-1111-4111-8111-111111111106','Steam Momos',null,60,null,true,1),
-  ('11111111-1111-4111-8111-111111111106','Fried Momos',null,80,null,true,2),
-  ('11111111-1111-4111-8111-111111111106','Kurkure Momos',null,100,null,true,3),
-  ('11111111-1111-4111-8111-111111111106','Tandoori Momos',null,120,null,true,4),
-  ('11111111-1111-4111-8111-111111111106','Afghani Malai Momos',null,120,null,true,5),
-  ('11111111-1111-4111-8111-111111111106','Chinese Gravy Momos',null,110,null,true,6),
-  ('11111111-1111-4111-8111-111111111107','Tandoori Lachha Paratha',null,40,null,true,1),
-  ('11111111-1111-4111-8111-111111111107','Tandoori Aalu Paratha',null,60,null,true,2),
-  ('11111111-1111-4111-8111-111111111107','Tandoori Paneer Paratha',null,80,null,true,3),
-  ('11111111-1111-4111-8111-111111111107','Tava Roti',null,10,null,true,4),
-  ('11111111-1111-4111-8111-111111111107','Tava Roti Butter',null,15,null,true,5),
-  ('11111111-1111-4111-8111-111111111107','Tandoori Roti',null,14,null,true,6),
-  ('11111111-1111-4111-8111-111111111107','Tandoori Roti Butter',null,20,null,true,7),
-  ('11111111-1111-4111-8111-111111111107','Tava Lachha Paratha',null,40,null,true,8),
-  ('11111111-1111-4111-8111-111111111107','Missi Roti',null,25,null,true,9),
-  ('11111111-1111-4111-8111-111111111107','Butter Naan',null,40,null,true,10),
-  ('11111111-1111-4111-8111-111111111107','Garlic Naan',null,60,null,true,11),
-  ('11111111-1111-4111-8111-111111111107','Stuffed Naan',null,80,null,true,12),
-  ('11111111-1111-4111-8111-111111111107','Khasta',null,50,null,true,13),
-  ('11111111-1111-4111-8111-111111111108','China Town Sizzler',null,250,null,true,1),
-  ('11111111-1111-4111-8111-111111111108','Great Punjabi Paneer Sizzler',null,300,null,true,2),
-  ('11111111-1111-4111-8111-111111111108','Green Leaf Cafe Special Sizzler',null,350,null,true,3),
-  ('11111111-1111-4111-8111-111111111108','Cottage Cheese Peri Peri With Spaghetti Sizzler',null,320,null,true,4),
-  ('11111111-1111-4111-8111-111111111109','Tomato Soup',null,80,null,true,1),
-  ('11111111-1111-4111-8111-111111111109','Hot N Sour Soup',null,80,null,true,2),
-  ('11111111-1111-4111-8111-111111111109','Veg Manchow Soup',null,80,null,true,3),
-  ('11111111-1111-4111-8111-111111111109','Creamy Mushroom Soup',null,110,null,true,4),
-  ('11111111-1111-4111-8111-111111111109','Sweet Corn Soup',null,80,null,true,5),
-  ('11111111-1111-4111-8111-111111111109','Tomato Sweet Corn Soup',null,80,null,true,6),
-  ('11111111-1111-4111-8111-111111111109','Tomato Paneer Soup',null,110,null,true,7),
-  ('11111111-1111-4111-8111-111111111109','Lemon Coriander Soup',null,80,null,true,8),
-  ('11111111-1111-4111-8111-111111111110','Veg Chowmein',null,80,null,true,1),
-  ('11111111-1111-4111-8111-111111111110','Schezwan Noodles',null,90,null,true,2),
-  ('11111111-1111-4111-8111-111111111110','Hakka Noodles',null,80,null,true,3),
-  ('11111111-1111-4111-8111-111111111110','Chilli Garlic Noodles',null,130,null,true,4),
-  ('11111111-1111-4111-8111-111111111110','Mushroom Baby Corn Noodles',null,150,null,true,5),
-  ('11111111-1111-4111-8111-111111111110','Paneer Noodles',null,150,null,true,6),
-  ('11111111-1111-4111-8111-111111111111','Veg Burger',null,60,null,true,1),
-  ('11111111-1111-4111-8111-111111111111','Jumbo Burger',null,110,null,true,2),
-  ('11111111-1111-4111-8111-111111111111','Cheese Ball Burger',null,110,null,true,3),
-  ('11111111-1111-4111-8111-111111111111','Chilli Paneer Burger',null,110,null,true,4),
-  ('11111111-1111-4111-8111-111111111111','Cheese Burger',null,80,null,true,5),
-  ('11111111-1111-4111-8111-111111111112','Vanilla Shake',null,80,null,true,1),
-  ('11111111-1111-4111-8111-111111111112','Vanilla Shake With Ice Cream',null,100,null,true,2),
-  ('11111111-1111-4111-8111-111111111112','Chocolate Shake',null,80,null,true,3),
-  ('11111111-1111-4111-8111-111111111112','Chocolate Shake With Ice Cream',null,100,null,true,4),
-  ('11111111-1111-4111-8111-111111111112','Strawberry Shake',null,80,null,true,5),
-  ('11111111-1111-4111-8111-111111111112','Strawberry Shake With Ice Cream',null,100,null,true,6),
-  ('11111111-1111-4111-8111-111111111112','Banana Shake',null,80,null,true,7),
-  ('11111111-1111-4111-8111-111111111112','Banana Shake With Ice Cream',null,100,null,true,8),
-  ('11111111-1111-4111-8111-111111111112','Sitafal Shake',null,120,null,true,9),
-  ('11111111-1111-4111-8111-111111111112','Kesar Pista Shake',null,140,null,true,10),
-  ('11111111-1111-4111-8111-111111111112','Kesar Pista Shake With Ice Cream',null,160,null,true,11),
-  ('11111111-1111-4111-8111-111111111112','Butterscotch Shake',null,110,null,true,12),
-  ('11111111-1111-4111-8111-111111111112','Butterscotch Shake With Ice Cream',null,130,null,true,13),
-  ('11111111-1111-4111-8111-111111111112','Oreo Shake',null,80,null,true,14),
-  ('11111111-1111-4111-8111-111111111112','Kit Kat Shake',null,80,null,true,15),
-  ('11111111-1111-4111-8111-111111111113','Jeera Rice',null,80,null,true,1),
-  ('11111111-1111-4111-8111-111111111113','Matar Pulav',null,100,null,true,2),
-  ('11111111-1111-4111-8111-111111111113','Veg Pulav',null,110,null,true,3),
-  ('11111111-1111-4111-8111-111111111113','Veg Biryani',null,150,null,true,4),
-  ('11111111-1111-4111-8111-111111111113','Hydrabadi Biryani',null,160,null,true,5),
-  ('11111111-1111-4111-8111-111111111113','Schezwan Fried Rice',null,110,null,true,6),
-  ('11111111-1111-4111-8111-111111111113','Mushroom Onion Fried Rice',null,130,null,true,7),
-  ('11111111-1111-4111-8111-111111111114','Veg Masala Maggie',null,50,null,true,1),
-  ('11111111-1111-4111-8111-111111111114','Tandoori Maggie',null,80,null,true,2),
-  ('11111111-1111-4111-8111-111111111114','Cheese Maggie',null,80,null,true,3),
-  ('11111111-1111-4111-8111-111111111114','Paneer Maggie',null,80,null,true,4),
-  ('11111111-1111-4111-8111-111111111114','Chinese Maggie',null,100,null,true,5),
-  ('11111111-1111-4111-8111-111111111115','Daal Fry',null,140,null,true,1),
-  ('11111111-1111-4111-8111-111111111115','Daal Tadka',null,160,null,true,2),
-  ('11111111-1111-4111-8111-111111111115','Daal Makhani',null,200,null,true,3),
-  ('11111111-1111-4111-8111-111111111115','Dhaba Dal',null,200,null,true,4),
-  ('11111111-1111-4111-8111-111111111116','Green Salad',null,60,null,true,1),
-  ('11111111-1111-4111-8111-111111111116','Onion Salad',null,50,null,true,2),
-  ('11111111-1111-4111-8111-111111111116','Kachumber Salad',null,70,null,true,3),
-  ('11111111-1111-4111-8111-111111111116','Russiun Salad',null,140,null,true,4),
-  ('11111111-1111-4111-8111-111111111117','Paneer Tikka',null,250,null,true,1),
-  ('11111111-1111-4111-8111-111111111117','Malai Tikka',null,250,null,true,2),
-  ('11111111-1111-4111-8111-111111111117','Afghani Paneer Tikka',null,250,null,true,3),
-  ('11111111-1111-4111-8111-111111111117','Soya Chaap Masala Tikka',null,200,null,true,4),
-  ('11111111-1111-4111-8111-111111111117','Malai Chaap',null,200,null,true,5),
-  ('11111111-1111-4111-8111-111111111118','Chai',null,20,null,true,1),
-  ('11111111-1111-4111-8111-111111111118','Masala Chai',null,20,null,true,2),
-  ('11111111-1111-4111-8111-111111111118','Hot Coffee',null,30,null,true,3),
-  ('11111111-1111-4111-8111-111111111118','Cold Coffee',null,50,null,true,4),
-  ('11111111-1111-4111-8111-111111111118','Cold Coffee With Ice Cream',null,70,null,true,5),
-  ('11111111-1111-4111-8111-111111111118','Mineral Water','Price TO CONFIRM',0,null,false,6),
-  ('11111111-1111-4111-8111-111111111118','Cold Drink',null,130,null,true,7),
-  ('11111111-1111-4111-8111-111111111118','Jaljeera',null,130,null,true,8),
-  ('11111111-1111-4111-8111-111111111118','Lime Water',null,130,null,true,9),
-  ('11111111-1111-4111-8111-111111111118','Lime Soda',null,130,null,true,10),
-  ('11111111-1111-4111-8111-111111111118','Butter Milk',null,130,null,true,11),
-  ('11111111-1111-4111-8111-111111111118','Lassi',null,160,null,true,12),
-  ('11111111-1111-4111-8111-111111111118','Vergin Mojito',null,180,null,true,13),
-  ('11111111-1111-4111-8111-111111111118','Blue Lagoon',null,100,null,true,14),
-  ('11111111-1111-4111-8111-111111111118','Pinacolada',null,100,null,true,15),
-  ('11111111-1111-4111-8111-111111111119','Papad Rosted',null,130,null,true,1),
-  ('11111111-1111-4111-8111-111111111119','Papad Fried',null,140,null,true,2),
-  ('11111111-1111-4111-8111-111111111119','Masala Papad Rosted',null,150,null,true,3),
-  ('11111111-1111-4111-8111-111111111119','Masala Papad Fried',null,160,null,true,4),
-  ('11111111-1111-4111-8111-111111111120','Chocolate',null,80,null,true,1),
-  ('11111111-1111-4111-8111-111111111120','Keasr Pista',null,100,null,true,2),
-  ('11111111-1111-4111-8111-111111111120','American Nuts',null,100,null,true,3),
-  ('11111111-1111-4111-8111-111111111120','Strawberry',null,60,null,true,4),
-  ('11111111-1111-4111-8111-111111111120','Vanilla',null,60,null,true,5),
-  ('11111111-1111-4111-8111-111111111120','Butterscotch',null,80,null,true,6),
-  ('11111111-1111-4111-8111-111111111120','Matka Kulfi',null,50,null,true,7),
-  ('11111111-1111-4111-8111-111111111121','Bundi Rayta',null,60,null,true,1),
-  ('11111111-1111-4111-8111-111111111121','Veg Rayta',null,60,null,true,2),
-  ('11111111-1111-4111-8111-111111111121','Pineapple Rayta',null,100,null,true,3),
-  ('11111111-1111-4111-8111-111111111121','Fruit Rayta',null,140,null,true,4),
-  ('11111111-1111-4111-8111-111111111121','Fries Momos',null,100,null,true,5)
+  ('11111111-1111-4111-8111-111111111101','Veg Sandwich','Classic toasted sandwich with fresh vegetables and green chutney.',70,null,true,1),
+  ('11111111-1111-4111-8111-111111111101','Tandoori Sandwich','Toasted sandwich packed with smoky tandoori-spiced paneer and veggies.',90,null,true,2),
+  ('11111111-1111-4111-8111-111111111101','Club Sandwich','Triple-decker toasted sandwich layered with paneer, vegetables and cheese.',100,null,true,3),
+  ('11111111-1111-4111-8111-111111111101','Bombay Sandwich','Mumbai-style sandwich with spiced potato, onion, cucumber and chutney.',80,null,true,4),
+  ('11111111-1111-4111-8111-111111111101','Makhani Masala Sandwich','Toasted sandwich loaded with rich makhani gravy and melted cheese.',110,null,true,5),
+  ('11111111-1111-4111-8111-111111111101','Paneer Tikka Sandwich','Tandoori paneer tikka with onion and mint chutney in toasted bread.',120,null,true,6),
+  ('11111111-1111-4111-8111-111111111101','Garlic Bread','Toasted garlic butter bread with a hint of herbs and chilli flakes.',70,null,true,7),
+  ('11111111-1111-4111-8111-111111111101','Veg Cheese Grilled Sandwich','Grilled sandwich packed with vegetables and gooey melted cheese.',90,null,true,8),
+  ('11111111-1111-4111-8111-111111111102','Veg Pizza','Hand-tossed base topped with tomato sauce, cheese and garden vegetables.',160,null,true,1),
+  ('11111111-1111-4111-8111-111111111102','Onion Capsicum Pizza','Cheesy pizza topped with crunchy onion and capsicum rings.',160,null,true,2),
+  ('11111111-1111-4111-8111-111111111102','Mushroom Onion Tomato','Pizza with sauteed mushrooms, onion and fresh tomato on a cheesy base.',180,null,true,3),
+  ('11111111-1111-4111-8111-111111111102','Italian Pizza','Thin-crust pizza with olives, herbs, capsicum and mozzarella.',220,null,true,4),
+  ('11111111-1111-4111-8111-111111111102','Paneer Tikka Pizza','Fusion pizza topped with tandoori paneer tikka and onions.',220,null,true,5),
+  ('11111111-1111-4111-8111-111111111102','Olive Tomato Basil Buscheto','Crisp bruschetta topped with olives, tomato, basil and cheese.',150,null,true,6),
+  ('11111111-1111-4111-8111-111111111102','Cheese Burst Pizza','Cheesy pizza with an extra molten cheese burst crust.',130,null,true,7),
+  ('11111111-1111-4111-8111-111111111103','Chilli Paneer Dry/Gravy','Crispy paneer tossed in a spicy chilli garlic sauce, dry or with gravy.',150,null,true,1),
+  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Potato','Golden fried potato fingers tossed in a sweet and spicy chilli sauce.',100,null,true,2),
+  ('11111111-1111-4111-8111-111111111103','Honey Chilli Potato','Crispy potato strips glazed with honey, chilli and sesame.',120,null,true,3),
+  ('11111111-1111-4111-8111-111111111103','Paneer 65','South Indian style fried paneer cubes with curry leaves and spices.',150,null,true,4),
+  ('11111111-1111-4111-8111-111111111103','Dragon Paneer','Spicy Indo-Chinese paneer stir fry with capsicum and spring onion.',160,null,true,5),
+  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Mushroom','Batter-fried mushrooms tossed in a hot garlic chilli sauce.',150,null,true,6),
+  ('11111111-1111-4111-8111-111111111103','Gobi Manchurian','Crispy cauliflower florets in a tangy, spicy Manchurian sauce.',100,null,true,7),
+  ('11111111-1111-4111-8111-111111111103','Brunt Garlic Chilli Paneer','Charred garlic paneer with green chilli and a smoky finish.',150,null,true,8),
+  ('11111111-1111-4111-8111-111111111103','Crispy Cheese Corn Ball','Crunchy golden balls with sweet corn and melted cheese centres.',180,null,true,9),
+  ('11111111-1111-4111-8111-111111111103','Paneer Pakoda','Spiced paneer fritters with a crisp gram flour coating.',120,null,true,10),
+  ('11111111-1111-4111-8111-111111111103','Veg Pakoda','Assorted vegetable fritters served hot with green chutney.',80,null,true,11),
+  ('11111111-1111-4111-8111-111111111103','Hara Bhara Kabab','Spinach and green pea patties with potato, pan-fried until crisp.',80,null,true,12),
+  ('11111111-1111-4111-8111-111111111103','Vist Roll','Crisp spring rolls stuffed with seasoned vegetables and noodles.',100,null,true,13),
+  ('11111111-1111-4111-8111-111111111103','Crispy Chilli Baby Corn','Fried baby corn tossed in a sweet and spicy chilli glaze.',150,null,true,14),
+  ('11111111-1111-4111-8111-111111111103','French Fries','Classic salted potato fries, crisp outside and fluffy inside.',80,null,true,15),
+  ('11111111-1111-4111-8111-111111111103','Peri Peri French Fries','Crispy fries dusted with fiery peri peri seasoning.',100,null,true,16),
+  ('11111111-1111-4111-8111-111111111103','Amritsari French Fries','Fries tossed in Amritsari masala with onion and herbs.',120,null,true,17),
+  ('11111111-1111-4111-8111-111111111104','Paneer Lababdar','Paneer cubes in a creamy tomato onion gravy with mild spices.',220,null,true,1),
+  ('11111111-1111-4111-8111-111111111104','Paneer Butter Masala','Soft paneer in a silky butter tomato gravy, lightly sweet.',230,null,true,2),
+  ('11111111-1111-4111-8111-111111111104','Kadai Paneer','Paneer cooked with capsicum, onion and freshly ground kadai masala.',240,null,true,3),
+  ('11111111-1111-4111-8111-111111111104','Handi Paneer','Paneer simmered in a rich, aromatic handi-style gravy.',220,null,true,4),
+  ('11111111-1111-4111-8111-111111111104','Shahi Paneer','Royal Mughlai-style paneer in a smooth cashew and cream gravy.',220,null,true,5),
+  ('11111111-1111-4111-8111-111111111104','Malai Kofta','Soft paneer and potato dumplings in a creamy white gravy.',230,null,true,6),
+  ('11111111-1111-4111-8111-111111111104','Kaju Kari','Cashew nuts simmered in a fragrant, mildly spiced gravy.',320,null,true,7),
+  ('11111111-1111-4111-8111-111111111104','Kaju Masala','Crunchy cashews cooked in a rich onion tomato masala.',320,null,true,8),
+  ('11111111-1111-4111-8111-111111111104','Mix Veg','Seasonal vegetables simmered in a home-style onion tomato gravy.',160,null,true,9),
+  ('11111111-1111-4111-8111-111111111104','Chana Masala','Chickpeas cooked in a tangy, spiced tomato and onion gravy.',150,null,true,10),
+  ('11111111-1111-4111-8111-111111111104','Sev Tamatar','Tangy tomato gravy topped with crunchy sev, a Rajasthani favourite.',80,null,true,11),
+  ('11111111-1111-4111-8111-111111111104','Sev Bhaji','Spiced bhaji curry finished with a generous topping of sev.',150,null,true,12),
+  ('11111111-1111-4111-8111-111111111105','Penne Arabiata Red Sauce Pasta','Penne in a tangy tomato sauce with garlic and chilli flakes.',170,null,true,1),
+  ('11111111-1111-4111-8111-111111111105','Penne Alfredo White Sauce Pasta','Penne tossed in a creamy white sauce with herbs and cheese.',200,null,true,2),
+  ('11111111-1111-4111-8111-111111111105','Penne Orange Red Pasta','Penne in a creamy tomato pink sauce with a hint of spice.',200,null,true,3),
+  ('11111111-1111-4111-8111-111111111105','Sphegetti Olive Tomato Cheese Pasta','Spaghetti with olives, tomato and cheese in a light herb sauce.',180,null,true,4),
+  ('11111111-1111-4111-8111-111111111105','Pasta In Cream Macroni With Mushroom','Macaroni and mushrooms in a rich, creamy white sauce.',200,null,true,5),
+  ('11111111-1111-4111-8111-111111111105','Dual Cheese Baked Pasta','Pasta baked with two cheeses for a golden, gooey top.',280,null,true,6),
+  ('11111111-1111-4111-8111-111111111105','Baked Veg Garlic Toast','Garlic toast baked with vegetables and melted cheese.',220,null,true,7),
+  ('11111111-1111-4111-8111-111111111106','Steam Momos','Steamed dumplings with a savoury vegetable filling and spicy chutney.',60,null,true,1),
+  ('11111111-1111-4111-8111-111111111106','Fried Momos','Crispy golden fried veg dumplings served with chutney.',80,null,true,2),
+  ('11111111-1111-4111-8111-111111111106','Kurkure Momos','Crunchy coated momos with a soft, spiced vegetable filling.',100,null,true,3),
+  ('11111111-1111-4111-8111-111111111106','Tandoori Momos','Momos marinated in tandoori spices and grilled until smoky.',120,null,true,4),
+  ('11111111-1111-4111-8111-111111111106','Afghani Malai Momos','Momos in a creamy, mildly spiced Afghani malai marinade.',120,null,true,5),
+  ('11111111-1111-4111-8111-111111111106','Chinese Gravy Momos','Fried momos tossed in a hot garlic Manchurian gravy.',110,null,true,6),
+  ('11111111-1111-4111-8111-111111111107','Tandoori Lachha Paratha','Layered, flaky paratha baked in the tandoor.',40,null,true,1),
+  ('11111111-1111-4111-8111-111111111107','Tandoori Aalu Paratha','Tandoori paratha stuffed with spiced potato.',60,null,true,2),
+  ('11111111-1111-4111-8111-111111111107','Tandoori Paneer Paratha','Layered tandoori paratha filled with seasoned paneer.',80,null,true,3),
+  ('11111111-1111-4111-8111-111111111107','Tava Roti','Thin whole wheat roti cooked on the tava.',10,null,true,4),
+  ('11111111-1111-4111-8111-111111111107','Tava Roti Butter','Tava roti brushed with melted butter.',15,null,true,5),
+  ('11111111-1111-4111-8111-111111111107','Tandoori Roti','Smoky whole wheat roti baked in the tandoor.',14,null,true,6),
+  ('11111111-1111-4111-8111-111111111107','Tandoori Roti Butter','Tandoori roti topped with a generous brush of butter.',20,null,true,7),
+  ('11111111-1111-4111-8111-111111111107','Tava Lachha Paratha','Crispy layered paratha made on the tava.',40,null,true,8),
+  ('11111111-1111-4111-8111-111111111107','Missi Roti','Flavoured gram flour roti with carom seeds and herbs.',25,null,true,9),
+  ('11111111-1111-4111-8111-111111111107','Butter Naan','Soft tandoori naan brushed with butter.',40,null,true,10),
+  ('11111111-1111-4111-8111-111111111107','Garlic Naan','Tandoori naan topped with garlic and coriander.',60,null,true,11),
+  ('11111111-1111-4111-8111-111111111107','Stuffed Naan','Naan stuffed with a spiced veg or paneer filling.',80,null,true,12),
+  ('11111111-1111-4111-8111-111111111107','Khasta','Flaky, crisp fried bread, great for pairing with curries.',50,null,true,13),
+  ('11111111-1111-4111-8111-111111111108','China Town Sizzler','Indo-Chinese noodles, vegetables and Manchurian served sizzling.',250,null,true,1),
+  ('11111111-1111-4111-8111-111111111108','Great Punjabi Paneer Sizzler','Paneer tikka in rich Punjabi gravy with rice, served on a sizzler.',300,null,true,2),
+  ('11111111-1111-4111-8111-111111111108','Green Leaf Cafe Special Sizzler','Our signature sizzling platter with paneer, vegetables and fries.',350,null,true,3),
+  ('11111111-1111-4111-8111-111111111108','Cottage Cheese Peri Peri With Spaghetti Sizzler','Peri peri cottage cheese with herbed spaghetti on a hot plate.',320,null,true,4),
+  ('11111111-1111-4111-8111-111111111109','Tomato Soup','Warm tomato soup with herbs and a hint of black pepper.',80,null,true,1),
+  ('11111111-1111-4111-8111-111111111109','Hot N Sour Soup','Spicy, tangy soup with shredded vegetables and pepper.',80,null,true,2),
+  ('11111111-1111-4111-8111-111111111109','Veg Manchow Soup','Chinese-style vegetable soup topped with crispy fried noodles.',80,null,true,3),
+  ('11111111-1111-4111-8111-111111111109','Creamy Mushroom Soup','Smooth mushroom soup with a creamy finish and herbs.',110,null,true,4),
+  ('11111111-1111-4111-8111-111111111109','Sweet Corn Soup','Mild, comforting sweet corn soup with vegetables.',80,null,true,5),
+  ('11111111-1111-4111-8111-111111111109','Tomato Sweet Corn Soup','Tangy tomato soup with sweet corn kernels.',80,null,true,6),
+  ('11111111-1111-4111-8111-111111111109','Tomato Paneer Soup','Tomato soup with soft paneer cubes and fresh basil.',110,null,true,7),
+  ('11111111-1111-4111-8111-111111111109','Lemon Coriander Soup','Bright lemon and coriander clear soup with vegetables.',80,null,true,8),
+  ('11111111-1111-4111-8111-111111111110','Veg Chowmein','Stir-fried noodles with crunchy vegetables and soy sauce.',80,null,true,1),
+  ('11111111-1111-4111-8111-111111111110','Schezwan Noodles','Noodles tossed in fiery Schezwan sauce with vegetables.',90,null,true,2),
+  ('11111111-1111-4111-8111-111111111110','Hakka Noodles','Classic Hakka-style noodles with julienned vegetables.',80,null,true,3),
+  ('11111111-1111-4111-8111-111111111110','Chilli Garlic Noodles','Wok-tossed noodles with roasted garlic and green chilli.',130,null,true,4),
+  ('11111111-1111-4111-8111-111111111110','Mushroom Baby Corn Noodles','Noodles with mushrooms, baby corn and a light garlic sauce.',150,null,true,5),
+  ('11111111-1111-4111-8111-111111111110','Paneer Noodles','Stir-fried noodles with paneer cubes and vegetables.',150,null,true,6),
+  ('11111111-1111-4111-8111-111111111111','Veg Burger','Crisp veg patty with lettuce, tomato and tangy sauces in a soft bun.',60,null,true,1),
+  ('11111111-1111-4111-8111-111111111111','Jumbo Burger','Double-stacked veggie burger with cheese and crunchy salad.',110,null,true,2),
+  ('11111111-1111-4111-8111-111111111111','Cheese Ball Burger','Burger with a molten cheese ball patty and creamy dressing.',110,null,true,3),
+  ('11111111-1111-4111-8111-111111111111','Chilli Paneer Burger','Spicy chilli paneer patty with onion and chilli mayo.',110,null,true,4),
+  ('11111111-1111-4111-8111-111111111111','Cheese Burger','Veg burger with an extra slice of melted cheese.',80,null,true,5),
+  ('11111111-1111-4111-8111-111111111112','Vanilla Shake','Thick and creamy vanilla milkshake blended with chilled milk.',80,null,true,1),
+  ('11111111-1111-4111-8111-111111111112','Vanilla Shake With Ice Cream','Vanilla milkshake topped with a scoop of vanilla ice cream.',100,null,true,2),
+  ('11111111-1111-4111-8111-111111111112','Chocolate Shake','Rich chocolate milkshake blended with cocoa and milk.',80,null,true,3),
+  ('11111111-1111-4111-8111-111111111112','Chocolate Shake With Ice Cream','Chocolate shake crowned with a scoop of ice cream.',100,null,true,4),
+  ('11111111-1111-4111-8111-111111111112','Strawberry Shake','Sweet strawberry milkshake with a fruity finish.',80,null,true,5),
+  ('11111111-1111-4111-8111-111111111112','Strawberry Shake With Ice Cream','Strawberry shake served with a scoop of ice cream.',100,null,true,6),
+  ('11111111-1111-4111-8111-111111111112','Banana Shake','Smooth banana milkshake blended with chilled milk.',80,null,true,7),
+  ('11111111-1111-4111-8111-111111111112','Banana Shake With Ice Cream','Banana shake topped with a scoop of ice cream.',100,null,true,8),
+  ('11111111-1111-4111-8111-111111111112','Sitafal Shake','Creamy custard apple shake with its natural sweetness.',120,null,true,9),
+  ('11111111-1111-4111-8111-111111111112','Kesar Pista Shake','Saffron and pistachio milkshake with a nutty aroma.',140,null,true,10),
+  ('11111111-1111-4111-8111-111111111112','Kesar Pista Shake With Ice Cream','Kesar pista shake topped with a scoop of ice cream.',160,null,true,11),
+  ('11111111-1111-4111-8111-111111111112','Butterscotch Shake','Caramel-like butterscotch milkshake blended thick and creamy.',110,null,true,12),
+  ('11111111-1111-4111-8111-111111111112','Butterscotch Shake With Ice Cream','Butterscotch shake served with a scoop of ice cream.',130,null,true,13),
+  ('11111111-1111-4111-8111-111111111112','Oreo Shake','Creamy milkshake blended with crushed Oreo cookies.',80,null,true,14),
+  ('11111111-1111-4111-8111-111111111112','Kit Kat Shake','Chocolate shake loaded with crunchy Kit Kat pieces.',80,null,true,15),
+  ('11111111-1111-4111-8111-111111111113','Jeera Rice','Basmati rice tempered with cumin seeds and ghee.',80,null,true,1),
+  ('11111111-1111-4111-8111-111111111113','Matar Pulav','Aromatic rice cooked with green peas and whole spices.',100,null,true,2),
+  ('11111111-1111-4111-8111-111111111113','Veg Pulav','Fragrant rice with mixed vegetables and mild spices.',110,null,true,3),
+  ('11111111-1111-4111-8111-111111111113','Veg Biryani','Layered dum biryani with vegetables, herbs and whole spices.',150,null,true,4),
+  ('11111111-1111-4111-8111-111111111113','Hydrabadi Biryani','Kacchi-style Hyderabadi veg biryani, spicy and aromatic.',160,null,true,5),
+  ('11111111-1111-4111-8111-111111111113','Schezwan Fried Rice','Wok-fried rice with vegetables and spicy Schezwan sauce.',110,null,true,6),
+  ('11111111-1111-4111-8111-111111111113','Mushroom Onion Fried Rice','Fried rice tossed with mushrooms, onion and spring onion.',130,null,true,7),
+  ('11111111-1111-4111-8111-111111111114','Veg Masala Maggie','Classic Maggie noodles cooked with vegetables and masala.',50,null,true,1),
+  ('11111111-1111-4111-8111-111111111114','Tandoori Maggie','Maggie in a smoky tandoori-style masala with vegetables.',80,null,true,2),
+  ('11111111-1111-4111-8111-111111111114','Cheese Maggie','Creamy Maggie loaded with melted cheese.',80,null,true,3),
+  ('11111111-1111-4111-8111-111111111114','Paneer Maggie','Masala Maggie topped with sauteed paneer cubes.',80,null,true,4),
+  ('11111111-1111-4111-8111-111111111114','Chinese Maggie','Maggie cooked in an Indo-Chinese style with veggies and soy.',100,null,true,5),
+  ('11111111-1111-4111-8111-111111111115','Daal Fry','Yellow dal tempered with cumin, garlic and ghee.',140,null,true,1),
+  ('11111111-1111-4111-8111-111111111115','Daal Tadka','Slow-cooked dal finished with a sizzling ghee tadka.',160,null,true,2),
+  ('11111111-1111-4111-8111-111111111115','Daal Makhani','Black lentils simmered slow with butter and cream.',200,null,true,3),
+  ('11111111-1111-4111-8111-111111111115','Dhaba Dal','Rustic dhaba-style dal with a smoky tomato onion tadka.',200,null,true,4),
+  ('11111111-1111-4111-8111-111111111116','Green Salad','Fresh cucumber, tomato, onion and seasonal greens.',60,null,true,1),
+  ('11111111-1111-4111-8111-111111111116','Onion Salad','Sliced onions with lemon, salt and chaat masala.',50,null,true,2),
+  ('11111111-1111-4111-8111-111111111116','Kachumber Salad','Diced cucumber, tomato and onion tossed with fresh herbs.',70,null,true,3),
+  ('11111111-1111-4111-8111-111111111116','Russiun Salad','Russian-style salad with vegetables and creamy mayo dressing.',140,null,true,4),
+  ('11111111-1111-4111-8111-111111111117','Paneer Tikka','Char-grilled paneer skewers marinated in spiced yoghurt.',250,null,true,1),
+  ('11111111-1111-4111-8111-111111111117','Malai Tikka','Soft paneer in a creamy cardamom and cheese marinade.',250,null,true,2),
+  ('11111111-1111-4111-8111-111111111117','Afghani Paneer Tikka','Mildly spiced Afghani-style paneer tikka, rich and creamy.',250,null,true,3),
+  ('11111111-1111-4111-8111-111111111117','Soya Chaap Masala Tikka','Soya chaap marinated in masala and grilled in the tandoor.',200,null,true,4),
+  ('11111111-1111-4111-8111-111111111117','Malai Chaap','Malai-marinated soya chaap, grilled soft and creamy.',200,null,true,5),
+  ('11111111-1111-4111-8111-111111111118','Chai','Freshly brewed Indian tea with milk.',20,null,true,1),
+  ('11111111-1111-4111-8111-111111111118','Masala Chai','Tea simmered with ginger, cardamom and aromatic spices.',20,null,true,2),
+  ('11111111-1111-4111-8111-111111111118','Hot Coffee','Hot brewed coffee, strong and fresh.',30,null,true,3),
+  ('11111111-1111-4111-8111-111111111118','Cold Coffee','Chilled milky coffee blended frothy.',50,null,true,4),
+  ('11111111-1111-4111-8111-111111111118','Cold Coffee With Ice Cream','Cold coffee served with a scoop of vanilla ice cream.',70,null,true,5),
+  ('11111111-1111-4111-8111-111111111118','Mineral Water','Packaged mineral water bottle.',0,null,false,6),
+  ('11111111-1111-4111-8111-111111111118','Cold Drink','Chilled soft drink served cold.',130,null,true,7),
+  ('11111111-1111-4111-8111-111111111118','Jaljeera','Tangy cumin and mint cooler with a salted kick.',130,null,true,8),
+  ('11111111-1111-4111-8111-111111111118','Lime Water','Fresh lime juice with water and a pinch of salt or sugar.',130,null,true,9),
+  ('11111111-1111-4111-8111-111111111118','Lime Soda','Fizzy soda with fresh lime juice, sweet or salted.',130,null,true,10),
+  ('11111111-1111-4111-8111-111111111118','Butter Milk','Spiced chaas with curd, ginger and curry leaves.',130,null,true,11),
+  ('11111111-1111-4111-8111-111111111118','Lassi','Thick, creamy sweet lassi topped with malai.',160,null,true,12),
+  ('11111111-1111-4111-8111-111111111118','Vergin Mojito','Fizzy virgin mojito with mint, lime and crushed ice.',180,null,true,13),
+  ('11111111-1111-4111-8111-111111111118','Blue Lagoon','Blue curacao-style mocktail with lemon and soda.',100,null,true,14),
+  ('11111111-1111-4111-8111-111111111118','Pinacolada','Tropical pineapple and coconut mocktail, served chilled.',100,null,true,15),
+  ('11111111-1111-4111-8111-111111111119','Papad Rosted','Roasted papad served crisp.',130,null,true,1),
+  ('11111111-1111-4111-8111-111111111119','Papad Fried','Deep-fried papad, crunchy and salted.',140,null,true,2),
+  ('11111111-1111-4111-8111-111111111119','Masala Papad Rosted','Roasted papad topped with onion, tomato and masala.',150,null,true,3),
+  ('11111111-1111-4111-8111-111111111119','Masala Papad Fried','Fried papad loaded with chopped onion, tomato and spices.',160,null,true,4),
+  ('11111111-1111-4111-8111-111111111120','Chocolate','Rich chocolate ice cream, smooth and creamy.',80,null,true,1),
+  ('11111111-1111-4111-8111-111111111120','Keasr Pista','Saffron and pistachio ice cream.',100,null,true,2),
+  ('11111111-1111-4111-8111-111111111120','American Nuts','Ice cream studded with crunchy nuts.',100,null,true,3),
+  ('11111111-1111-4111-8111-111111111120','Strawberry','Sweet strawberry ice cream.',60,null,true,4),
+  ('11111111-1111-4111-8111-111111111120','Vanilla','Classic creamy vanilla ice cream.',60,null,true,5),
+  ('11111111-1111-4111-8111-111111111120','Butterscotch','Butterscotch ice cream with caramelised nutty bits.',80,null,true,6),
+  ('11111111-1111-4111-8111-111111111120','Matka Kulfi','Traditional matka kulfi, dense and milky.',50,null,true,7),
+  ('11111111-1111-4111-8111-111111111121','Bundi Rayta','Cool curd with softened bundi and roasted cumin.',60,null,true,1),
+  ('11111111-1111-4111-8111-111111111121','Veg Rayta','Curd mixed with fresh chopped vegetables and herbs.',60,null,true,2),
+  ('11111111-1111-4111-8111-111111111121','Pineapple Rayta','Sweet pineapple pieces folded into creamy curd.',100,null,true,3),
+  ('11111111-1111-4111-8111-111111111121','Fruit Rayta','Mixed fruit raita with curd and a touch of sugar.',140,null,true,4),
+  ('11111111-1111-4111-8111-111111111121','Fries Momos','Crispy fried momos served with chutney.',100,null,true,5)
 on conflict (category_id, name) do nothing;
+
+-- ===========================================================================
+-- 3/4  owner setup notes + optional keep-alive (edit the UUID first)
+-- ===========================================================================
+-- Owner setup + optional Supabase cron keep-alive.
+-- 1) Create the owner in Supabase Dashboard > Authentication > Users (email/password).
+-- 2) Run the statement below with that user's id (from auth.users).
+--    The owner is identified by this table, never by "any authenticated user".
+--
+-- insert into public.owners (user_id) values ('<OWNER_AUTH_USER_UUID>') on conflict do nothing;
+
+-- Keep-alive: free Supabase projects pause after ~1 week of inactivity.
+-- If you enable Supabase Cron (pg_cron) on the free plan, uncomment and run:
+--
+-- select cron.schedule('glc-keepalive', '*/5 * * * *', $$select 1$$);
+--
+-- Alternative free options documented in README: GitHub Actions cron or
+-- cron-job.org pinging /keepalive.html.
+
+
+-- ===========================================================================
+-- 4/4  Google Sheet menu sync (new tables + sync_menu function)
+-- ===========================================================================
+-- Google Sheet menu sync + dish description support.
+-- Run after 0001_initial.sql (and 0002). Safe to re-run.
+--
+-- What this adds:
+--   * public.menu_sync_config  one row: published CSV link + last sync status (owner-only)
+--   * public.menu_sync_log     history of syncs for troubleshooting (owner read-only)
+--   * public.sync_menu(...)    atomic upsert used ONLY by the sync-menu Edge Function
+--
+-- Descriptions already exist on public.menu_items (column `description`);
+-- this migration does not change that table's shape.
+
+-- ---------------------------------------------------------------------------
+-- Sync configuration + log
+-- ---------------------------------------------------------------------------
+create table if not exists public.menu_sync_config (
+  id int primary key check (id = 1),
+  published_csv_url text,
+  hide_missing boolean not null default false,
+  last_synced_at timestamptz,
+  last_status text,
+  last_message text,
+  last_counts jsonb,
+  updated_at timestamptz not null default now()
+);
+
+insert into public.menu_sync_config (id) values (1) on conflict (id) do nothing;
+
+create table if not exists public.menu_sync_log (
+  id bigint generated always as identity primary key,
+  source text not null check (source in ('apps-script', 'owner', 'csv-pull', 'api')),
+  ok boolean not null,
+  message text,
+  counts jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists menu_sync_log_created_idx on public.menu_sync_log(created_at desc);
+
+drop trigger if exists touch_menu_sync_config on public.menu_sync_config;
+create trigger touch_menu_sync_config before update on public.menu_sync_config
+  for each row execute function public.touch_updated_at();
+
+-- Keep the log small on the free tier: retain the newest 200 entries.
+create or replace function public.trim_menu_sync_log()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.menu_sync_log
+  where id < coalesce((select max(id) from public.menu_sync_log), 0) - 200;
+  return null;
+end;
+$$;
+
+drop trigger if exists trim_menu_sync_log on public.menu_sync_log;
+create trigger trim_menu_sync_log after insert on public.menu_sync_log
+  for each row execute function public.trim_menu_sync_log();
+
+-- ---------------------------------------------------------------------------
+-- Case-insensitive name indexes (best effort; sync also matches in code)
+-- ---------------------------------------------------------------------------
+do $$
+begin
+  begin
+    create unique index if not exists menu_items_category_name_ci_key
+      on public.menu_items (category_id, lower(btrim(name)));
+  exception when unique_violation then
+    raise notice 'Skipped case-insensitive item index: duplicate item names exist.';
+  end;
+  begin
+    create unique index if not exists menu_categories_name_ci_key
+      on public.menu_categories (lower(btrim(name)));
+  exception when unique_violation then
+    raise notice 'Skipped case-insensitive category index: duplicate category names exist.';
+  end;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Atomic menu sync. Called by the sync-menu Edge Function with the service
+-- role. Takes the already-parsed rows from the sheet and merges them:
+--   * Category matched by name (case-insensitive), created when new.
+--   * Item matched by category + name (case-insensitive), created when new.
+--   * description / photo / veg / sold out / visible / price / sort order
+--     are overwritten from the sheet, so blank cells clear optional fields.
+--   * When p_hide_missing is true, visible items that are no longer in the
+--     sheet are hidden (never deleted, old orders keep their references).
+-- Returns counts as jsonb.
+-- ---------------------------------------------------------------------------
+create or replace function public.sync_menu(p_items jsonb, p_hide_missing boolean default false)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  r jsonb;
+  v_cat_name text;
+  v_item_name text;
+  v_cat_id uuid;
+  v_item_id uuid;
+  v_price numeric(10, 2);
+  v_cat_order int;
+  v_sort_order int;
+  v_visible boolean;
+  v_max_cat int;
+  v_inserted int := 0;
+  v_updated int := 0;
+  v_hidden int := 0;
+  v_cats_created int := 0;
+  v_seen uuid[] := '{}';
+begin
+  if p_items is null or jsonb_typeof(p_items) <> 'array' then
+    raise exception 'p_items must be a JSON array';
+  end if;
+  if jsonb_array_length(p_items) > 2000 then
+    raise exception 'Too many rows (max 2000)';
+  end if;
+
+  for r in select value from jsonb_array_elements(p_items) loop
+    v_cat_name := btrim(coalesce(r ->> 'category', ''));
+    v_item_name := btrim(coalesce(r ->> 'name', ''));
+    if v_cat_name = '' or v_item_name = '' then
+      continue;
+    end if;
+
+    v_price := round(greatest(coalesce((r ->> 'price')::numeric, 0), 0), 2);
+    v_cat_order := coalesce((r ->> 'categorySortOrder')::int, 0);
+    v_sort_order := coalesce((r ->> 'sortOrder')::int, 0);
+    v_visible := coalesce((r ->> 'isVisible')::boolean, v_price > 0);
+
+    select id into v_cat_id
+    from public.menu_categories
+    where lower(btrim(name)) = lower(v_cat_name)
+    limit 1;
+
+    if v_cat_id is null then
+      select coalesce(max(sort_order), 0) + 10 into v_max_cat from public.menu_categories;
+      insert into public.menu_categories (name, sort_order, is_visible)
+      values (v_cat_name, case when v_cat_order > 0 then v_cat_order else v_max_cat end, true)
+      returning id into v_cat_id;
+      v_cats_created := v_cats_created + 1;
+    elsif v_cat_order > 0 then
+      update public.menu_categories
+      set sort_order = v_cat_order
+      where id = v_cat_id and sort_order <> v_cat_order;
+    end if;
+
+    select id into v_item_id
+    from public.menu_items
+    where category_id = v_cat_id and lower(btrim(name)) = lower(v_item_name)
+    limit 1;
+
+    if v_item_id is null then
+      insert into public.menu_items
+        (category_id, name, description, price_inr, photo_url, is_veg, is_sold_out, is_visible, sort_order)
+      values (
+        v_cat_id,
+        v_item_name,
+        nullif(btrim(coalesce(r ->> 'description', '')), ''),
+        v_price,
+        nullif(btrim(coalesce(r ->> 'photoUrl', '')), ''),
+        (r ->> 'isVeg')::boolean,
+        coalesce((r ->> 'isSoldOut')::boolean, false),
+        v_visible,
+        v_sort_order
+      )
+      returning id into v_item_id;
+      v_inserted := v_inserted + 1;
+    else
+      update public.menu_items set
+        name = v_item_name,
+        description = nullif(btrim(coalesce(r ->> 'description', '')), ''),
+        price_inr = v_price,
+        photo_url = nullif(btrim(coalesce(r ->> 'photoUrl', '')), ''),
+        is_veg = (r ->> 'isVeg')::boolean,
+        is_sold_out = coalesce((r ->> 'isSoldOut')::boolean, false),
+        is_visible = v_visible,
+        sort_order = v_sort_order
+      where id = v_item_id;
+      v_updated := v_updated + 1;
+    end if;
+
+    if not (v_item_id = any(v_seen)) then
+      v_seen := array_append(v_seen, v_item_id);
+    end if;
+  end loop;
+
+  if p_hide_missing and coalesce(array_length(v_seen, 1), 0) > 0 then
+    update public.menu_items
+    set is_visible = false
+    where is_visible = true and not (id = any(v_seen));
+    get diagnostics v_hidden = row_count;
+  end if;
+
+  return jsonb_build_object(
+    'categories_created', v_cats_created,
+    'inserted', v_inserted,
+    'updated', v_updated,
+    'hidden', v_hidden,
+    'seen', coalesce(array_length(v_seen, 1), 0)
+  );
+end;
+$$;
+
+-- Only the service role (Edge Functions) may call sync_menu. RLS does not apply
+-- to security definer functions, so the execute grant is the access control.
+revoke all on function public.sync_menu(jsonb, boolean) from public, anon, authenticated;
+grant execute on function public.sync_menu(jsonb, boolean) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- RLS + grants
+-- ---------------------------------------------------------------------------
+alter table public.menu_sync_config enable row level security;
+alter table public.menu_sync_log enable row level security;
+
+drop policy if exists menu_sync_config_owner on public.menu_sync_config;
+create policy menu_sync_config_owner on public.menu_sync_config
+  for all using (public.is_owner()) with check (public.is_owner());
+
+drop policy if exists menu_sync_log_owner_read on public.menu_sync_log;
+create policy menu_sync_log_owner_read on public.menu_sync_log
+  for select using (public.is_owner());
+
+grant select, insert, update on public.menu_sync_config to authenticated;
+grant select on public.menu_sync_log to authenticated;
+grant all on public.menu_sync_config, public.menu_sync_log to service_role;
+grant usage, select on all sequences in schema public to service_role;
+

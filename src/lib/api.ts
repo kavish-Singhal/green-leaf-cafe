@@ -60,6 +60,43 @@ export async function getMenu(): Promise<MenuData> {
   return { categories: (cats.data ?? []) as MenuCategory[], items: (items.data ?? []) as MenuItem[] }
 }
 
+export type MenuSyncConfig = {
+  id: number
+  published_csv_url: string | null
+  hide_missing: boolean
+  last_synced_at: string | null
+  last_status: string | null
+  last_message: string | null
+  last_counts: Record<string, number> | null
+}
+
+export type MenuSyncResult = {
+  ok: true
+  source: string
+  hideMissing: boolean
+  counts: { categories_created: number; inserted: number; updated: number; hidden: number; seen: number }
+  warnings: string[]
+  warningCount: number
+  message: string
+}
+
+/** Google Sheet sync settings. Owner-only via RLS; null when Supabase is not configured. */
+export async function getMenuSyncConfig(): Promise<MenuSyncConfig | null> {
+  if (!supabaseConfigured) return null
+  const { data } = await supabase.from('menu_sync_config').select('*').eq('id', 1).maybeSingle()
+  return (data as MenuSyncConfig | null) ?? null
+}
+
+export async function saveMenuSyncConfig(patch: { published_csv_url?: string | null; hide_missing?: boolean }): Promise<void> {
+  const { error } = await supabase.from('menu_sync_config').update(patch).eq('id', 1)
+  if (error) throw new Error(error.message)
+}
+
+/** Runs the sync-menu Edge Function. Owner session required. */
+export async function runMenuSync(mode?: 'merge' | 'replace'): Promise<MenuSyncResult> {
+  return ownerCall('sync-menu', mode ? { mode } : {}) as Promise<MenuSyncResult>
+}
+
 export type CustomerProfile = { user_id: string; full_name: string; mobile: string; email: string | null }
 export type Order = {
   id: string

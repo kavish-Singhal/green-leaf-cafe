@@ -1,1 +1,0 @@
-This folder contains the built output assets for the worker "green-leaf-cafe" generated at 2026-12-18T12:01:33.354Z.

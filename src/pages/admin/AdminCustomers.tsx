@@ -29,11 +29,6 @@ export function AdminCustomers() {
       {filtered.map((r) => <div key={r.user_id} className="bg-white border rounded-lg p-3 text-sm mb-2">
         <b>{r.full_name}</b> · {r.mobile} {r.email && `· ${r.email}`}
         <div className="flex gap-3 mt-2 text-xs">
-          <button className="underline" onClick={async () => {
-            const p = prompt('New password (min 6 chars)?')
-            if (!p) return
-            try { await ownerCall('owner-reset-customer-password', { userId: r.user_id, newPassword: p }); alert('Password reset') } catch (e) { setError((e as Error).message) }
-          }}>Reset password</button>
           <button className="text-red-600" onClick={async () => {
             if (!confirm(`Delete all data for ${r.full_name}?`)) return
             try { await ownerCall('delete-customer-data', { userId: r.user_id }); load() } catch (e) { setError((e as Error).message) }

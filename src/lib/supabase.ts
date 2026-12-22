@@ -5,12 +5,12 @@ import { createClient } from '@supabase/supabase-js'
  * by Row Level Security (RLS) on every table. No service-role key is ever used
  * in the browser.
  */
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+const url = ((import.meta.env.VITE_SUPABASE_URL as string | undefined) || '').trim()
+const anon = ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || '').trim()
 
 export const supabaseConfigured = Boolean(url && anon)
 
-export const supabase = createClient(url ?? 'http://localhost:54321', anon ?? 'public-anon-key', {
+export const supabase = createClient(url || 'http://localhost:54321', anon || 'public-anon-key', {
   auth: {
     persistSession: true,
     autoRefreshToken: true,

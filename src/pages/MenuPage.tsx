@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Minus, Search, Leaf, X } from 'lucide-react'
+import { Plus, Minus, Search, Leaf, X, ChevronRight } from 'lucide-react'
 import { getMenu, getSettings, type MenuItem, type BusinessSettings } from '../lib/api'
 import { supabase, supabaseConfigured } from '../lib/supabase'
 import { useCart } from '../lib/cart'
 import { formatINR } from '../lib/money'
+import { DishSheet } from '../components/DishSheet'
 
 /** Public menu: no login required. Sticky category nav + search + veg marker. */
 export function MenuPage() {
@@ -13,6 +14,8 @@ export function MenuPage() {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState('')
   const [showCart, setShowCart] = useState(new URLSearchParams(location.search).get('cart') === '1')
+  const [detailId, setDetailId] = useState<string | null>(null)
+  const closeDetail = useCallback(() => setDetailId(null), [])
   const cart = useCart()
   const refs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -47,6 +50,10 @@ export function MenuPage() {
   }, [grouped, active])
 
   const total = cart.lines.reduce((n, l) => n + l.price * l.quantity, 0)
+
+  // Keep the popup in sync with live menu updates; close it if the dish disappears.
+  const detailCategory = detailId ? grouped.find((c) => c.items.some((i) => i.id === detailId)) : undefined
+  const detailItem = detailCategory?.items.find((i) => i.id === detailId) ?? null
 
   return (
     <div className="pt-4">
@@ -98,15 +105,26 @@ export function MenuPage() {
               const qty = cart.lines.find((l) => l.itemId === i.id)?.quantity ?? 0
               return (
                 <article key={i.id} className="bg-white rounded-xl p-3 flex gap-3 border border-[#e8e0cc]">
-                  <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden img-ph">
+                  <button
+                    type="button"
+                    onClick={() => setDetailId(i.id)}
+                    aria-label={`View details for ${i.name}`}
+                    className="w-20 h-20 shrink-0 rounded-lg overflow-hidden img-ph"
+                  >
                     {i.photo_url ? <img src={i.photo_url} alt={i.name} loading="lazy" className="w-full h-full object-cover" /> : <Leaf size={26} />}
-                  </div>
+                  </button>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start gap-2">
-                      <h3 className="font-semibold leading-tight">{i.name}</h3>
-                      {i.is_veg === true && <span title="Vegetarian" className="mt-0.5 w-3 h-3 border-2 border-green-700 grid place-items-center shrink-0"><span className="w-1.5 h-1.5 bg-green-700 rounded-full" /></span>}
-                    </div>
-                    <p className="text-xs text-neutral-500 mt-0.5 line-clamp-2">{i.description || settings?.cuisine || 'Freshly prepared'}</p>
+                    <button type="button" onClick={() => setDetailId(i.id)} className="block w-full text-left">
+                      <div className="flex items-start gap-2">
+                        <h3 className="font-semibold leading-tight">{i.name}</h3>
+                        {i.is_veg === true && <span title="Vegetarian" className="mt-0.5 w-3 h-3 border-2 border-green-700 grid place-items-center shrink-0"><span className="w-1.5 h-1.5 bg-green-700 rounded-full" /></span>}
+                        {i.is_veg === false && <span title="Non-vegetarian" className="mt-0.5 w-3 h-3 border-2 border-red-700 grid place-items-center shrink-0"><span className="w-1.5 h-1.5 bg-red-700 rounded-full" /></span>}
+                      </div>
+                      <p className="text-xs text-neutral-500 mt-0.5 line-clamp-2">{i.description?.trim() || settings?.cuisine || 'Freshly prepared'}</p>
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#2f6b3f] mt-1">
+                        {i.photo_url || i.description?.trim() ? 'View photo & details' : 'Details'} <ChevronRight size={12} />
+                      </span>
+                    </button>
                     <div className="flex items-center justify-between mt-2">
                       <span className="font-bold text-[#1f4429]">{formatINR(Math.round(i.price_inr * 100))}</span>
                       {qty === 0 ? (
@@ -133,6 +151,11 @@ export function MenuPage() {
           <span className="text-sm">View cart · {cart.lines.reduce((n, l) => n + l.quantity, 0)} items</span>
           <span className="font-bold">{formatINR(Math.round(total * 100))}</span>
         </button>
+      )}
+
+      {/* Dish details popup */}
+      {detailItem && detailCategory && (
+        <DishSheet item={detailItem} categoryName={detailCategory.name} onClose={closeDetail} />
       )}
 
       {/* Cart sheet */}

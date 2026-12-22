@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { formatINR } from '../../lib/money'
 import type { OrderWithItems } from '../../lib/api'
@@ -12,7 +12,7 @@ export function AdminOrders() {
   const [filter, setFilter] = useState('today')
   const audio = useRef<HTMLAudioElement | null>(null)
 
-  async function load() {
+  const load = useCallback(async () => {
     let q = supabase.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }).limit(200)
     if (filter === 'today') {
       const start = new Date(); start.setHours(0, 0, 0, 0)
@@ -28,8 +28,8 @@ export function AdminOrders() {
       for (const row of p ?? []) profiles[row.user_id] = { full_name: row.full_name, mobile: row.mobile }
     }
     setOrders(rows.map((o) => ({ ...o, customer_profiles: profiles[o.customer_user_id] ?? null })))
-  }
-  useEffect(() => { load() }, [filter])
+  }, [filter])
+  useEffect(() => { load() }, [load])
   useEffect(() => {
     const ch = supabase.channel('owner-orders')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, (p) => {
@@ -41,7 +41,7 @@ export function AdminOrders() {
         }
       }).subscribe()
     return () => { supabase.removeChannel(ch) }
-  }, [filter])
+  }, [load])
 
   async function update(id: string, patch: Record<string, unknown>) {
     const { error } = await supabase.from('orders').update(patch).eq('id', id)

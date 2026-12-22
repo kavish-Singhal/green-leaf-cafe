@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import QRCode from 'qrcode'
 /** Printable table QR codes. Base URL is configurable from Settings. */
 export function AdminQR() {
   const [count, setCount] = useState(10)
-  const [base, setBase] = useState('')
+  const [base, setBase] = useState(() => window.location.origin + '/')
   const [qrs, setQrs] = useState<{ n: number; url: string; data: string }[]>([])
-  useEffect(() => { setBase(window.location.origin + '/') }, [])
 
   async function generate() {
     const out = []
